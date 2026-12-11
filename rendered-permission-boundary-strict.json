@@ -11,7 +11,6 @@
         "elasticache:List*",
         "elasticfilesystem:Describe*",
         "elasticfilesystem:List*",
-        "eks:ListClusters",
         "secretsmanager:ListSecrets",
         "ec2:DescribeVpcs",
         "ec2:DescribeVpcAttribute",
@@ -237,7 +236,12 @@
       ],
       "Resource": [
         "arn:aws:secretsmanager:*:*:secret:rds!*"
-      ]
+      ],
+      "Condition": {
+        "StringLike": {
+          "aws:ResourceTag/aws:rds:primaryDBInstanceArn": "arn:aws:rds:*:*:db:pavo-*"
+        }
+      }
     },
     {
       "Sid": "KMSUseOnCustomerKey",

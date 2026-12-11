@@ -9,7 +9,6 @@
       "elasticache:List*",
       "elasticfilesystem:Describe*",
       "elasticfilesystem:List*",
-      "eks:ListClusters",
       "secretsmanager:ListSecrets",
       "ec2:DescribeVpcs",
       "ec2:DescribeVpcAttribute",
@@ -293,8 +292,6 @@
       "iam:PassRole",
       "iam:PutRolePolicy",
       "iam:DeleteRolePolicy",
-      "iam:AttachRolePolicy",
-      "iam:DetachRolePolicy",
       "iam:TagRole",
       "iam:UntagRole",
       "iam:UpdateAssumeRolePolicy"
@@ -400,7 +397,6 @@
     "scope": "runner",
     "effect": "Allow",
     "actions": [
-      "iam:AttachRolePolicy",
       "iam:PutRolePolicy"
     ],
     "resources": [
@@ -444,13 +440,16 @@
   {
     "sid": "SecretsManagerScopedRead",
     "scope": "boundary",
-    "comment": "Ceiling for the per-instance ESO roles, which are identity-scoped to their own rds! secret. The runner never reads secret values (Terraform takes the ARN from DescribeDBInstances), so it is kept out of the runner policy.",
+    "comment": "Ceiling for the per-instance ESO roles, which are identity-scoped to their own rds! secret. The runner never reads secret values (Terraform takes the ARN from DescribeDBInstances), so it is kept out of the runner policy. RDS tags each managed secret with its DB's ARN (aws: tags can't be set by callers), so other databases' secrets in the account stay out of reach.",
     "effect": "Allow",
     "actions": [
       "secretsmanager:GetSecretValue",
       "secretsmanager:DescribeSecret"
     ],
-    "resources": ["arn:aws:secretsmanager:*:*:secret:rds!*"]
+    "resources": ["arn:aws:secretsmanager:*:*:secret:rds!*"],
+    "conditions": {
+      "StringLike": { "aws:ResourceTag/aws:rds:primaryDBInstanceArn": "arn:aws:rds:*:*:db:pavo-*" }
+    }
   },
   {
     "sid": "EC2CreateSecurityGroupWithRequestTag",

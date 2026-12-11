@@ -93,6 +93,69 @@
       "tag": "0.111.0",
       "digest": "sha256:a2a52e43c1a80aa94120ad78c2db68780eb90e6d11c8db5b3ce2f6a0cc6b5029"
     },
+    "cert_manager_controller": {
+      "chart": "cert-manager",
+      "chart_version": "v1.20.1",
+      "repository": "quay.io/jetstack/cert-manager-controller",
+      "tag": "v1.20.1",
+      "digest": "sha256:9f9556b4b131554694c67c8229d231b1f7d69b882b5f061a56bafa465f3b22fc"
+    },
+    "cert_manager_cainjector": {
+      "chart": "cert-manager",
+      "chart_version": "v1.20.1",
+      "repository": "quay.io/jetstack/cert-manager-cainjector",
+      "tag": "v1.20.1",
+      "digest": "sha256:a3ff773a577d8ff6ad1fe9ab4ea0b74873e0341e0aac5d9411f3fc235f51bdf8"
+    },
+    "cert_manager_webhook": {
+      "chart": "cert-manager",
+      "chart_version": "v1.20.1",
+      "repository": "quay.io/jetstack/cert-manager-webhook",
+      "tag": "v1.20.1",
+      "digest": "sha256:b876bcaf46ace2a5e860e8371539a6e1c8ccca54b1988a97c8a7483b3815d985"
+    },
+    "cert_manager_acmesolver": {
+      "chart": "cert-manager",
+      "chart_version": "v1.20.1",
+      "repository": "quay.io/jetstack/cert-manager-acmesolver",
+      "tag": "v1.20.1",
+      "digest": "sha256:8ac8b9eaf0b41018f9f5a17a91da0c577f7e9f6f6921bfd189ed0e48628941bd"
+    },
+    "cert_manager_startupapicheck": {
+      "chart": "cert-manager",
+      "chart_version": "v1.20.1",
+      "repository": "quay.io/jetstack/cert-manager-startupapicheck",
+      "tag": "v1.20.1",
+      "digest": "sha256:70859153f82a241c3a40ac581fb5a25f73db16851adc801f0c8a9c9b220ae4ee"
+    },
+    "keda": {
+      "chart": "keda",
+      "chart_version": "2.20.1",
+      "repository": "ghcr.io/kedacore/keda",
+      "tag": "2.20.1",
+      "digest": "sha256:8888d1896d316c9e087ce0ca3b72bd945dfbad6f3ef2d64ca24ee394feccc023"
+    },
+    "keda_metrics_apiserver": {
+      "chart": "keda",
+      "chart_version": "2.20.1",
+      "repository": "ghcr.io/kedacore/keda-metrics-apiserver",
+      "tag": "2.20.1",
+      "digest": "sha256:ba32172082a2ff935d5b62ffa0bd0698424d373b55c5cae0846db057e237b28e"
+    },
+    "keda_admission_webhooks": {
+      "chart": "keda",
+      "chart_version": "2.20.1",
+      "repository": "ghcr.io/kedacore/keda-admission-webhooks",
+      "tag": "2.20.1",
+      "digest": "sha256:0350cbb59471123623134801a3e9a753c90e0945bb4eb7e36086746fc4b35fb8"
+    },
+    "aws_load_balancer_controller": {
+      "chart": "aws-load-balancer-controller",
+      "chart_version": "1.17.1",
+      "repository": "public.ecr.aws/eks/aws-load-balancer-controller",
+      "tag": "v2.17.1",
+      "digest": "sha256:3f4a2222c128a7e2baccae3f1d2cc566c70aa7a6cddda6caa22488fd3aa0337c"
+    },
     "postgres": {
       "chart": "",
       "chart_version": "",
